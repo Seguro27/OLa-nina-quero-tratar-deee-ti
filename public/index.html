@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plataforma do Aluno</title>
+    <meta charset="utf-8">
+    <meta name="author" content="Aluno">
+    <meta name="description" content="Plataforma online de gestao de elementos de avaliacao">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+        <div id="sidebar-logo">
+            <div id="logo-icon">
+                <div id="logo-square"></div>
+            </div>
+        </div>
+        <nav id="sidebar-nav">
+            <ul>
+                <li><a href="#" class="nav-link active" onclick="mostrarPagina('home')">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="mostrarPagina('ucurricular')">U. Curricular</a></li>
+                <li><a href="#" class="nav-link" onclick="mostrarPagina('avaliacoes')">Avalia&ccedil;&otilde;es</a></li>
+            </ul>
+        </nav>
+        <div id="sidebar-bottom">
+            <a href="#" id="logout-btn" onclick="fazerLogout()">Log Out</a>
+        </div>
+    </div>
+
+    <!-- CONTEUDO PRINCIPAL -->
+    <div id="conteudo-principal">
+
+        <!-- PAGINA INICIAL (HOME) -->
+        <div id="pagina-home" class="pagina" style="display: flex;">
+            <div id="home-esquerda">
+                <h1><em>Bem Vindo!</em></h1>
+                <h2>Hor&aacute;rio</h2>
+                <div id="horario-container">
+                    <div id="horario-semana">
+                        <span id="semana-label">1-5 Junho 2026</span>
+                    </div>
+                    <div id="horario-tabela">
+                        <table id="tabela-horario">
+                            <tr>
+                                <th><span class="seta-horario" onclick="semanaAnterior()">&#9664;</span></th>
+                                <th class="dia-ativo">Seg</th>
+                                <th>Ter</th>
+                                <th>Qua</th>
+                                <th>Qui</th>
+                                <th>Sex</th>
+                                <th><span class="seta-horario" onclick="semanaSeguinte()">&#9654;</span></th>
+                            </tr>
+                        </table>
+                        <div id="aulas-dia">
+                            <div class="aula-bloco aula-azul">
+                                <strong>LS II</strong><br>
+                                <span>9h00-11h30</span>
+                            </div>
+                            <div class="aula-bloco aula-vermelho">
+                                <strong>PW II</strong><br>
+                                <span>11h00-13h30</span>
+                            </div>
+                            <div class="aula-bloco aula-verde">
+                                <strong>DAM</strong><br>
+                                <span>16h00-18h30</span><br>
+                                <span>lab 2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="home-direita">
+                <div id="perfil-card">
+                    <div id="perfil-foto-container">
+                        <div id="perfil-foto-placeholder"></div>
+                    </div>
+                    <p id="perfil-nome"><strong>Ariana</strong></p>
+                    <p id="perfil-tipo">Aluna</p>
+                    <a href="#" class="btn-dados-pessoais" onclick="mostrarPagina('perfil')">Dados Pessoais</a>
+                </div>
+                <div id="avaliacoes-resumo">
+                    <h3 class="avaliacoes-titulo">Avalia&ccedil;&otilde;es</h3>
+                    <div class="avaliacao-card-resumo avaliacao-card-teal">
+                        <strong>Projeto Final</strong><br>
+                        <span>PW II - Projeto</span><br>
+                        <span>9 de junho - 10 val.</span>
+                    </div>
+                    <div class="avaliacao-card-resumo avaliacao-card-teal">
+                        <strong>Apresenta&ccedil;&atilde;o Projeto 2</strong><br>
+                        <span>3 de junho - 5 val.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGINA UNIDADES CURRICULARES -->
+        <div id="pagina-ucurricular" class="pagina" style="display: none;">
+            <h1><strong>Unidades Curriculares</strong></h1>
+            <div id="pesquisa-uc-container">
+                <input type="text" id="pesquisa-uc" placeholder="Pesquisar U.Curricular" onkeyup="pesquisarUC()">
+            </div>
+            <h3>Todas</h3>
+            <div id="lista-uc">
+                <div class="uc-item" data-uc="tipografia">
+                    <div class="uc-cor" style="background-color: #2d6a6a;"></div>
+                    <div class="uc-info">
+                        <strong>Tipografia</strong><br>
+                        <span>Docente: Indefinido</span>
+                    </div>
+                    <a href="#" class="btn-detalhes" onclick="mostrarDetalheUC('tipografia')">Detalhes</a>
+                </div>
+                <div class="uc-item" data-uc="laboratorio-som">
+                    <div class="uc-cor" style="background-color: #2d6a6a;"></div>
+                    <div class="uc-info">
+                        <strong>Laborat&oacute;rio de Som</strong><br>
+                        <span>Docente: Indefinido</span>
+                    </div>
+                    <a href="#" class="btn-detalhes" onclick="mostrarDetalheUC('laboratorio-som')">Detalhes</a>
+                </div>
+                <div class="uc-item uc-item-ativo" data-uc="programacao-web-ii">
+                    <div class="uc-cor" style="background-color: #d4542a;"></div>
+                    <div class="uc-info">
+                        <strong>Programa&ccedil;&atilde;o Web II</strong><br>
+                        <span>Docente: Indefinido</span>
+                    </div>
+                    <a href="#" class="btn-detalhes" onclick="mostrarDetalheUC('programacao-web-ii')">Detalhes</a>
+                </div>
+                <div class="uc-item" data-uc="dam">
+                    <div class="uc-cor" style="background-color: #2d6a6a;"></div>
+                    <div class="uc-info">
+                        <strong>Desenvolvimento de Aplica&ccedil;&otilde;es Multim&eacute;dia</strong><br>
+                        <span>Docente: Indefinido</span>
+                    </div>
+                    <a href="#" class="btn-detalhes" onclick="mostrarDetalheUC('dam')">Detalhes</a>
+                </div>
+                <div class="uc-item" data-uc="pos-producao-video">
+                    <div class="uc-cor" style="background-color: #d4542a;"></div>
+                    <div class="uc-info">
+                        <strong>P&oacute;s Produ&ccedil;&atilde;o de V&iacute;deo Digital</strong><br>
+                        <span>Docente: Indefinido</span>
+                    </div>
+                    <a href="#" class="btn-detalhes" onclick="mostrarDetalheUC('pos-producao-video')">Detalhes</a>
+                </div>
+                <div class="uc-item" data-uc="laboratorio-multimedia">
+                    <div class="uc-cor" style="background-color: #2d6a6a;"></div>
+                    <div class="uc-info">
+                        <strong>Laborat&oacute;rio Multim&eacute;dia</strong><br>
+                        <span>Docente: Indefinido</span>
+                    </div>
+                    <a href="#" class="btn-detalhes" onclick="mostrarDetalheUC('laboratorio-multimedia')">Detalhes</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGINA AVALIACOES -->
+        <div id="pagina-avaliacoes" class="pagina" style="display: none;">
+            <h1><strong>Avalia&ccedil;&otilde;es</strong></h1>
+            <div id="pesquisa-aval-container">
+                <input type="text" id="pesquisa-aval" placeholder="Pesquisar Avalia&ccedil;&otilde;es" onkeyup="pesquisarAvaliacoes()">
+            </div>
+            <h3>Todas</h3>
+            <div id="tabs-avaliacoes">
+                <span class="tab-aval tab-ativa" onclick="filtrarAvaliacoes('todas')">Todas</span>
+                <span class="tab-aval" onclick="filtrarAvaliacoes('testes')">Testes</span>
+                <span class="tab-aval" onclick="filtrarAvaliacoes('apresentacoes')">Apresenta&ccedil;&otilde;es</span>
+                <span class="tab-aval" onclick="filtrarAvaliacoes('outro')">outro</span>
+            </div>
+            <table id="tabela-avaliacoes">
+                <tr>
+                    <th>ELEMENTO</th>
+                    <th>TIPO</th>
+                    <th>DATA</th>
+                    <th>PESO</th>
+                    <th>ESTADO</th>
+                    <th>UC</th>
+                </tr>
+                <tr class="aval-row" data-tipo="outro">
+                    <td>
+                        <strong>Projeto Final</strong><br>
+                        <span>Projeto final</span>
+                    </td>
+                    <td><span class="badge badge-outro">Outro</span></td>
+                    <td>9 Jun 2026</td>
+                    <td>10 val.</td>
+                    <td><span class="badge badge-por-entregar">Por entregar</span></td>
+                    <td>
+                        <span>PW</span>
+                        <a href="#" class="btn-detalhes-aval" onclick="mostrarDetalheAval('projeto-final')">Detalhes</a>
+                    </td>
+                </tr>
+                <tr class="aval-row" data-tipo="apresentacoes">
+                    <td>
+                        <strong>Apresenta&ccedil;&atilde;o - Projeto 2</strong><br>
+                        <span>Projeto final</span>
+                    </td>
+                    <td><span class="badge badge-apresentacao">Apresenta&ccedil;&atilde;o</span></td>
+                    <td>3 Jun 2026</td>
+                    <td>5 val.</td>
+                    <td><span class="badge badge-por-entregar">Por entregar</span></td>
+                    <td>
+                        <span>DAM</span>
+                        <a href="#" class="btn-detalhes-aval" onclick="mostrarDetalheAval('apresentacao-projeto2')">Detalhes</a>
+                    </td>
+                </tr>
+                <tr class="aval-row" data-tipo="apresentacoes">
+                    <td>
+                        <strong>Trabalho Final</strong><br>
+                        <span>Apresenta&ccedil;&atilde;o Individual</span>
+                    </td>
+                    <td><span class="badge badge-apresentacao">Apresenta&ccedil;&atilde;o</span></td>
+                    <td>22 Jun 2026</td>
+                    <td>15 val.</td>
+                    <td><span class="badge badge-concluido">Conclu&iacute;do</span></td>
+                    <td>
+                        <span>Tipografia</span>
+                        <a href="#" class="btn-detalhes-aval" onclick="mostrarDetalheAval('trabalho-final')">Detalhes</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- PAGINA PERFIL / DADOS PESSOAIS -->
+        <div id="pagina-perfil" class="pagina" style="display: none;">
+            <h1><strong>Dados Pessoais</strong></h1>
+            <div id="perfil-topo">
+                <div id="perfil-foto-grande"></div>
+                <div id="perfil-info-basica">
+                    <p><strong>Nome:</strong> Ariana Domingues da Silva</p>
+                    <p><strong>Nacionalidade:</strong> Portuguesa</p>
+                    <p><strong>Data Nascimento:</strong> 31 - 03 - 2006</p>
+                    <p><strong>Nacionalidade:</strong> Portuguesa</p>
+                </div>
+                <div id="perfil-nome-lateral">
+                    <strong>Ariana</strong><br>
+                    <span>Aluna</span>
+                </div>
+            </div>
+
+            <div id="perfil-detalhes">
+                <div id="perfil-endereco">
+                    <h2>Endere&ccedil;o Oficial</h2>
+                    <p><strong>Endere&ccedil;o :</strong> Rua da Varzea n&ordm; 50</p>
+                    <p><strong>Localidade :</strong> Coimbra</p>
+                    <p><strong>Pa&iacute;s :</strong> Portugal</p>
+                    <p><strong>C&oacute;digo Postal :</strong> 3000- 064</p>
+                    <a href="#" class="btn-editar" onclick="editarEndereco()">Editar</a>
+                </div>
+                <div id="perfil-contacto">
+                    <h2>Contacto Oficial</h2>
+                    <p><strong>Tipo :</strong> Telem&oacute;vel</p>
+                    <p><strong>Contacto :</strong> 953 786 330</p>
+                    <p><strong>Email :</strong> 020245694190@esec.pt</p>
+                    <a href="#" class="btn-editar" onclick="editarContacto()">Editar</a>
+                </div>
+            </div>
+
+            <div id="perfil-curriculares">
+                <h2>Dados Curriculares</h2>
+                <p><strong>Curso :</strong> Comunica&ccedil;&atilde;o Design e Multim&eacute;dia</p>
+                <p><strong>Ano :</strong> 2&ordm; ano</p>
+                <p><strong>Cadeiras Conclu&iacute;das :</strong> Todas</p>
+                <p><strong>M&eacute;dia :</strong> 15,6</p>
+            </div>
+        </div>
+
+        <!-- MODAL DETALHE UC -->
+        <div id="modal-uc" class="modal" style="display: none;">
+            <div class="modal-conteudo">
+                <h2 id="modal-uc-titulo">Programa&ccedil;&atilde;o WEB II</h2>
+                <p><strong>Docente</strong></p>
+                <p id="modal-uc-docente">Ricardo Manuel da Concei&ccedil;&atilde;o Rodrigues<br>Contacto: ricardor@esec.pt</p>
+                <h3>Informa&ccedil;&otilde;es da Cadeira</h3>
+                <div id="modal-uc-descricao" class="modal-campo-texto">
+                    Pretende-se, nesta unidade curricular, que os alunos adquiram compet&ecirc;ncias ao n&iacute;vel do desenvolvimento de sites e aplica&ccedil;&otilde;es web com interfaces e conte&uacute;dos din&acirc;micos.
+                </div>
+                <div id="modal-uc-campos">
+                    <div class="campo-par">
+                        <div class="campo">
+                            <label>Regime</label>
+                            <div class="campo-valor" id="modal-uc-regime">Presencial</div>
+                        </div>
+                        <div class="campo">
+                            <label>L&iacute;ngua</label>
+                            <div class="campo-valor" id="modal-uc-lingua">Portugu&ecirc;s</div>
+                        </div>
+                    </div>
+                    <div class="campo-par">
+                        <div class="campo">
+                            <label>Semestre</label>
+                            <div class="campo-valor" id="modal-uc-semestre">Segundo</div>
+                        </div>
+                        <div class="campo">
+                            <label>Cr&eacute;ditos</label>
+                            <div class="campo-valor" id="modal-uc-creditos">6 ETC</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-botoes">
+                    <a href="#" class="btn-voltar" onclick="fecharModalUC()">Voltar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DETALHE AVALIACAO -->
+        <div id="modal-aval" class="modal" style="display: none;">
+            <div class="modal-conteudo">
+                <h2 id="modal-aval-titulo">Projeto Final</h2>
+                <p><strong>Cadeira</strong></p>
+                <p id="modal-aval-cadeira">Programa&ccedil;&atilde;o Web II</p>
+                <h3>Informa&ccedil;&otilde;es do Trabalho</h3>
+                <div id="modal-aval-descricao" class="modal-campo-texto">
+                    Implementa&ccedil;&atilde;o de uma plataforma online de gest&atilde;o de elementos de avalia&ccedil;&atilde;o.
+                </div>
+                <div id="modal-aval-campos">
+                    <div class="campo-par">
+                        <div class="campo">
+                            <label>Estado</label>
+                            <div class="campo-valor" id="modal-aval-estado">Por Entregar</div>
+                        </div>
+                        <div class="campo">
+                            <label>Entregas</label>
+                            <div class="campo-valor" id="modal-aval-entregas">9/06/2026</div>
+                        </div>
+                    </div>
+                    <div class="campo-par">
+                        <div class="campo">
+                            <label>Tipo</label>
+                            <div class="campo-valor" id="modal-aval-tipo">Outros</div>
+                        </div>
+                        <div class="campo">
+                            <label>Peso</label>
+                            <div class="campo-valor" id="modal-aval-peso">10</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-botoes">
+                    <a href="#" class="btn-voltar btn-voltar-vermelho" onclick="fecharModalAval()">Voltar</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
